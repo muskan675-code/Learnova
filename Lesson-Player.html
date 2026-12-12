@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lesson Player | Learnova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/Lesson-Player.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="Student-Dashboard.html" class="brand">
+            <span class="brand-icon">L</span>
+            Learnova<span class="gold">.</span>
+        </a>
+
+        <div class="top-actions">
+
+            <span class="session-badge">
+                ⏱ <span id="sessionTimer">00:00</span>
+            </span>
+
+            <span class="streak-badge">
+                🔥 <span id="streakCount">0</span> Day Streak
+            </span>
+
+            <a href="Course-Details.html"
+               id="backToCourse"
+               class="back-btn">
+                ← Back to Course
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN LEARNING LAYOUT -->
+
+    <div class="learning-layout">
+
+        <main class="learning-main">
+
+            <!-- BREADCRUMB -->
+
+            <div class="breadcrumb">
+
+                <a href="Student-Dashboard.html">
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <a href="#" id="courseBreadcrumb">
+                    Course
+                </a>
+
+                <span>/</span>
+
+                <strong id="lessonBreadcrumb">
+                    Lesson
+                </strong>
+
+            </div>
+
+
+            <!-- LESSON HEADER -->
+
+            <section class="lesson-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR LEARNING SPACE ✦
+                    </span>
+
+                    <h1 id="lessonTitle">
+                        Introduction to Java
+                    </h1>
+
+                    <p id="lessonSubtitle">
+                        Build your skills one lesson at a time.
+                    </p>
+
+                </div>
+
+                <button class="bookmark-btn"
+                        id="bookmarkBtn">
+                    ☆ Bookmark
+                </button>
+
+            </section>
+
+
+            <!-- INTERACTIVE VIDEO PLAYER -->
+
+            <section class="video-section">
+
+                <div class="video-container">
+
+                    <!-- UPLOADED MP4 PLAYER -->
+
+                    <video id="lessonVideo"
+                           controls
+                           preload="metadata"
+                           playsinline>
+
+                        Your browser does not support HTML5 video.
+
+                    </video>
+
+
+                    <!-- YOUTUBE PLAYER -->
+
+                    <iframe
+                        id="youtubePlayer"
+                        title="YouTube Lesson"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                        hidden>
+                    </iframe>
+
+
+                    <!-- VIDEO PLACEHOLDER -->
+
+                    <div class="video-placeholder"
+                         id="videoPlaceholder">
+
+                        <div class="play-decoration">
+                            ▶
+                        </div>
+
+                        <h2>Ready to Learn?</h2>
+
+                        <p id="videoMessage">
+                            Choose a lecture source below.
+                        </p>
+
+                        <span class="video-label">
+                            LEARNOVA LEARNING EXPERIENCE
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VIDEO INFORMATION -->
+
+                <div class="video-bottom">
+
+                    <div class="lesson-meta">
+
+                        <span>
+                            📚 <span id="courseName">
+                                Java Programming
+                            </span>
+                        </span>
+
+                        <span>
+                            🎓 <span id="lessonPosition">
+                                Lesson 1
+                            </span>
+                        </span>
+
+                        <span id="videoTypeLabel">
+                            🎬 Lecture
+                        </span>
+
+                    </div>
+
+                    <button class="complete-btn"
+                            id="completeBtn">
+
+                        ✓ Mark as Completed
+
+                    </button>
+
+                </div>
+
+
+                <!-- VIDEO BOOKMARK TOOLS -->
+
+                <div class="video-tools">
+
+                    <button type="button"
+                            id="timestampBtn"
+                            class="secondary-btn">
+
+                        🔖 Save Video Moment
+
+                    </button>
+
+                    <span id="resumeStatus"
+                          aria-live="polite">
+                    </span>
+
+                </div>
+
+
+                <!-- VIDEO SOURCE SETTINGS -->
+
+                <details class="source-config">
+
+                    <summary>
+                        ⚙️ Set Lecture Source
+                        (Demo / Instructor Setup)
+                    </summary>
+
+                    <p>
+                        Choose YouTube or a video stored
+                        inside your Learnova project.
+                    </p>
+
+                    <div class="source-row">
+
+                        <select id="videoSourceType"
+                                aria-label="Video Source">
+
+                            <option value="youtube">
+                                YouTube
+                            </option>
+
+                            <option value="mp4">
+                                Project MP4
+                            </option>
+
+                        </select>
+
+                        <input
+                            type="text"
+                            id="videoSourceInput"
+                            placeholder="YouTube link or videos/lesson.mp4"
+                            aria-label="Video URL or Project Path">
+
+                        <button id="applyVideoSource"
+                                class="primary-btn">
+
+                            Apply
+
+                        </button>
+
+                        <button id="clearVideoSource"
+                                class="secondary-btn">
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- LOCAL VIDEO PREVIEW -->
+
+                    <label class="file-picker">
+
+                        Preview an MP4 from this device
+
+                        <input
+                            id="previewVideoFile"
+                            type="file"
+                            accept="video/mp4,video/webm">
+
+                    </label>
+
+                    <small>
+                        Local video previews are temporary.
+                        Use a videos/ path for a permanent
+                        project video.
+                    </small>
+
+                </details>
+
+            </section>
+
+
+            <!-- LEARNING PROGRESS -->
+
+            <section class="progress-card">
+
+                <div class="progress-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR PROGRESS
+                        </span>
+
+                        <h3>
+                            Keep the momentum going!
+                        </h3>
+
+                    </div>
+
+                    <strong id="progressPercentage">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         id="progressFill">
+                    </div>
+
+                </div>
+
+                <p id="progressDescription">
+
+                    Complete lessons to unlock
+                    your achievements.
+
+                </p>
+
+            </section>
+
+
+            <!-- INTERACTIVE CONTENT PANEL -->
+
+            <section class="content-panel">
+
+                <!-- TABS -->
+
+                <div class="tabs">
+
+                    <button class="tab active"
+                            data-tab="overview">
+
+                        📖 Overview
+
+                    </button>
+
+                    <button class="tab"
+                            data-tab="notes">
+
+                        📝 My Notes
+
+                    </button>
+
+                    <button class="tab"
+                            data-tab="quiz">
+
+                        🧠 Quick Quiz
+
+                    </button>
+
+                    <button class="tab"
+                            data-tab="resources">
+
+                        📂 Resources
+
+                    </button>
+
+                </div>
+
+
+                <!-- OVERVIEW TAB -->
+
+                <div class="tab-content active"
+                     id="overview">
+
+                    <span class="eyebrow">
+                        LESSON OVERVIEW
+                    </span>
+
+                    <h2>
+                        What You'll Learn
+                    </h2>
+
+                    <p id="lessonDescription">
+
+                        Explore the essential concepts
+                        covered in this lesson.
+
+                    </p>
+
+                    <div class="learning-points">
+
+                        <div>
+                            ✓ Understand key concepts
+                        </div>
+
+                        <div>
+                            ✓ Learn through structured explanations
+                        </div>
+
+                        <div>
+                            ✓ Strengthen your practical knowledge
+                        </div>
+
+                    </div>
+
+
+                    <!-- SAVED VIDEO MOMENTS -->
+
+                    <div class="moments">
+
+                        <h3>
+                            🔖 Saved Video Moments
+                        </h3>
+
+                        <div id="savedMoments">
+
+                            No moments saved yet.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTES TAB -->
+
+                <div class="tab-content"
+                     id="notes">
+
+                    <span class="eyebrow">
+                        PERSONAL LEARNING JOURNAL
+                    </span>
+
+                    <h2>
+                        My Study Notes
+                    </h2>
+
+                    <p>
+
+                        Write down important concepts,
+                        examples and questions while studying.
+
+                    </p>
+
+                    <textarea
+                        id="notesInput"
+                        placeholder="Start writing your notes here...">
+                    </textarea>
+
+
+                    <div class="notes-footer">
+
+                        <span id="notesStatus">
+
+                            Your notes are saved automatically.
+
+                        </span>
+
+                        <div class="notes-buttons">
+
+                            <button id="downloadNotesBtn"
+                                    class="secondary-btn">
+
+                                ↓ Export Notes
+
+                            </button>
+
+                            <button id="saveNotesBtn"
+                                    class="primary-btn">
+
+                                Save Notes
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTERACTIVE QUIZ TAB -->
+
+                <div class="tab-content"
+                     id="quiz">
+
+                    <span class="eyebrow">
+                        CHECK YOUR UNDERSTANDING
+                    </span>
+
+                    <h2>
+                        🧠 Knowledge Check
+                    </h2>
+
+                    <p>
+
+                        Answer a short question and
+                        get instant feedback.
+
+                    </p>
+
+                    <div id="quizArea">
+                    </div>
+
+                </div>
+
+
+                <!-- RESOURCES TAB -->
+
+                <div class="tab-content"
+                     id="resources">
+
+                    <span class="eyebrow">
+                        LEARNING MATERIALS
+                    </span>
+
+                    <h2>
+                        Lesson Resources
+                    </h2>
+
+                    <div class="resource-list">
+
+                        <div class="resource-item">
+
+                            <span>
+                                📘 Lesson Summary
+                            </span>
+
+                            <button class="resource-action"
+                                    data-resource="summary">
+
+                                View
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="resource-item">
+
+                            <span>
+                                📝 Practice Exercise
+                            </span>
+
+                            <button class="resource-action"
+                                    data-resource="practice">
+
+                                Explore
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="resource-item">
+
+                            <span>
+                                💡 Quick Revision
+                            </span>
+
+                            <button class="resource-action"
+                                    data-resource="revision">
+
+                                Review
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="resourceContent"
+                         class="resource-content">
+                    </div>
+
+                    <button id="downloadSummaryBtn"
+                            class="secondary-btn">
+
+                        ↓ Download Lesson Summary
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- LESSON NAVIGATION -->
+
+            <div class="lesson-navigation">
+
+                <button id="previousBtn"
+                        class="secondary-btn">
+
+                    ← Previous Lesson
+
+                </button>
+
+                <button id="nextBtn"
+                        class="primary-btn">
+
+                    Next Lesson →
+
+                </button>
+
+            </div>
+
+        </main>
+
+
+        <!-- COURSE CURRICULUM SIDEBAR -->
+
+        <aside class="curriculum-sidebar">
+
+            <div class="sidebar-heading">
+
+                <span class="eyebrow">
+                    COURSE CONTENT
+                </span>
+
+                <h2 id="sidebarCourseTitle">
+
+                    Java Programming
+
+                </h2>
+
+                <p id="sidebarLessonCount">
+
+                    0 Lessons
+
+                </p>
+
+            </div>
+
+
+            <!-- SIDEBAR PROGRESS -->
+
+            <div class="sidebar-progress">
+
+                <div class="sidebar-progress-info">
+
+                    <span>
+                        Course Completion
+                    </span>
+
+                    <strong id="sidebarProgress">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         id="sidebarProgressFill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CURRICULUM LIST -->
+
+            <div class="curriculum-list"
+                 id="curriculumList">
+            </div>
+
+
+            <!-- ACHIEVEMENT CARD -->
+
+            <div class="sidebar-footer">
+
+                <div class="achievement-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Every lesson counts!
+                </h3>
+
+                <p>
+
+                    Stay consistent and reach
+                    your learning goals.
+
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- ACHIEVEMENT MODAL -->
+
+    <div class="modal-overlay"
+         id="achievementModal">
+
+        <div class="achievement-modal">
+
+            <div class="modal-icon">
+                🏆
+            </div>
+
+            <span class="eyebrow">
+                LEARNING ACHIEVEMENT
+            </span>
+
+            <h2 id="achievementTitle">
+                Great Job!
+            </h2>
+
+            <p id="achievementMessage">
+
+                You completed another lesson.
+
+            </p>
+
+            <button class="primary-btn"
+                    id="closeModalBtn">
+
+                Continue Learning →
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST NOTIFICATION -->
+
+    <div id="toast"
+         class="toast"
+         role="status"
+         aria-live="polite">
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/Lesson-Player.js"></script>
+
+</body>
+
+</html>

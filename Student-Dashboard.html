@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learnova | Student Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/Student.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <h2>Learnova<span>.</span></h2>
+        </div>
+
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+
+        <nav>
+            <button class="nav-item active" data-view="overview">
+                <span>▦</span> Overview
+            </button>
+
+            <button class="nav-item" data-view="courses">
+                <span>▤</span> My Courses
+            </button>
+
+            <button class="nav-item" data-view="schedule">
+                <span>▣</span> My Schedule
+            </button>
+
+            <button class="nav-item" data-view="assignments">
+                <span>◈</span> Assignments
+            </button>
+
+            <button class="nav-item" data-view="progress">
+                <span>◷</span> Learning Progress
+            </button>
+        </nav>
+
+        <p class="sidebar-label account-label">ACCOUNT</p>
+
+        <nav>
+            <button class="nav-item" data-view="profile">
+                <span>♙</span> My Profile
+            </button>
+
+            <button class="nav-item" data-view="help">
+                <span>ⓘ</span> Help & Support
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="motivation-card">
+                <span>✦</span>
+
+                <h3>A little progress every day.</h3>
+
+                <p>Your future self will thank you.</p>
+            </div>
+
+            <a href="index.html" class="logout">
+                ↪ &nbsp; Back to Login
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+
+        <!-- TOP NAVBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Student Workspace
+                <span>/</span>
+                <strong id="breadcrumbTitle">Overview</strong>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search your courses...">
+                </div>
+
+                <button class="notification-btn" id="notificationBtn">
+                    ♧
+                </button>
+
+                <button class="user-profile" data-view="profile">
+
+                    <div class="avatar" id="topAvatar">S</div>
+
+                    <div>
+                        <strong id="topUsername">Student</strong>
+                        <small>Learner Account</small>
+                    </div>
+
+                    <span>⌄</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <main class="main-content">
+
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="view active">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+
+                    <div class="welcome-content">
+
+                        <span class="banner-label">
+                            ✦ YOUR LEARNING SPACE
+                        </span>
+
+                        <h1>
+                            Make today a<br>
+                            <span>learning day.</span>
+                        </h1>
+
+                        <p>
+                            Welcome back! Your next breakthrough is
+                            one lesson away. Keep the momentum going.
+                        </p>
+
+                        <button class="primary-btn" id="continueLearning">
+                            Continue Learning ↗
+                        </button>
+
+                    </div>
+
+                    <div class="banner-art">
+
+                        <div class="art-circle"></div>
+
+                        <div class="art-card art-back">
+                            ✧
+                            <small>GROW EVERY DAY</small>
+                        </div>
+
+                        <div class="art-card art-front">
+                            <span>📚</span>
+
+                            <h2>Keep<br>exploring.</h2>
+
+                            <div class="art-line"></div>
+                            <div class="art-line short"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD STATISTICS -->
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">AT A GLANCE</span>
+                        <h2>Your Learning Overview</h2>
+                    </div>
+
+                    <span class="current-date" id="currentDate"></span>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon gold">▤</div>
+
+                        <p>Enrolled Courses</p>
+
+                        <h2 id="enrolledCount">04</h2>
+
+                        <small>Keep exploring new skills ↗</small>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon sage">✓</div>
+
+                        <p>Courses Completed</p>
+
+                        <h2 id="completedCount">01</h2>
+
+                        <small>Every finish is a win ✦</small>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon peach">◷</div>
+
+                        <p>In Progress</p>
+
+                        <h2 id="activeCount">03</h2>
+
+                        <small>You're building momentum</small>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon lavender">✧</div>
+
+                        <p>Average Progress</p>
+
+                        <h2 id="averageProgress">55%</h2>
+
+                        <small>Across all your courses</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD CONTENT -->
+                <div class="dashboard-grid">
+
+                    <div class="left-column">
+
+                        <!-- CONTINUE LEARNING -->
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">
+                                    PICK UP WHERE YOU LEFT OFF
+                                </span>
+
+                                <h2>Continue Learning</h2>
+                            </div>
+
+                            <button class="text-btn" data-view="courses">
+                                View All Courses →
+                            </button>
+
+                        </div>
+
+                        <div class="course-grid" id="continueCourses">
+                            <!-- Courses inserted using JavaScript -->
+                        </div>
+
+
+                        <!-- UPCOMING SCHEDULE -->
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">
+                                    YOUR LEARNING PLAN
+                                </span>
+
+                                <h2>Coming Up Next</h2>
+                            </div>
+
+                            <button class="text-btn" data-view="schedule">
+                                Full Schedule →
+                            </button>
+
+                        </div>
+
+
+                        <div class="schedule-card">
+
+                            <div class="date-box">
+                                <strong>THU</strong>
+                                <span>19</span>
+                            </div>
+
+                            <div class="schedule-info">
+                                <h4>Java Programming · OOP Fundamentals</h4>
+                                <p>Self-paced Study Session · 45 minutes</p>
+                            </div>
+
+                            <span class="badge">Suggested</span>
+
+                        </div>
+
+
+                        <div class="schedule-card">
+
+                            <div class="date-box green">
+                                <strong>FRI</strong>
+                                <span>20</span>
+                            </div>
+
+                            <div class="schedule-info">
+                                <h4>Web Development · CSS Layouts</h4>
+                                <p>Self-paced Study Session · 30 minutes</p>
+                            </div>
+
+                            <span class="badge">Suggested</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT COLUMN -->
+                    <div class="right-column">
+
+                        <!-- LEARNING PROGRESS -->
+                        <div class="panel">
+
+                            <div class="panel-title">
+                                <h3>Learning Journey</h3>
+                                <span>✦</span>
+                            </div>
+
+                            <div class="progress-circle" id="progressCircle">
+
+                                <div class="circle-inner">
+                                    <strong id="circleProgress">55%</strong>
+                                    <small>Overall Progress</small>
+                                </div>
+
+                            </div>
+
+                            <p class="panel-description">
+                                You're doing great! Small steps add up
+                                to big results.
+                            </p>
+
+                            <button class="outline-btn" data-view="progress">
+                                View My Progress →
+                            </button>
+
+                        </div>
+
+
+                        <!-- WEEKLY MOTIVATION -->
+                        <div class="panel">
+
+                            <div class="panel-title">
+                                <h3>Weekly Motivation</h3>
+                                <span>🔥</span>
+                            </div>
+
+                            <div class="week-days">
+                                <span>M</span>
+                                <span>T</span>
+                                <span>W</span>
+                                <span>T</span>
+                                <span>F</span>
+                                <span>S</span>
+                                <span>S</span>
+                            </div>
+
+                            <div class="week-progress">
+                                <span>✓</span>
+                                <span>✓</span>
+                                <span>✓</span>
+                                <span>·</span>
+                                <span>·</span>
+                                <span>·</span>
+                                <span>·</span>
+                            </div>
+
+                            <p class="panel-description">
+                                Plan a short study session today and
+                                keep your learning habit alive.
+                            </p>
+
+                        </div>
+
+
+                        <!-- LEARNING TIP -->
+                        <div class="panel tip-card">
+
+                            <span class="section-label">LEARNOVA TIP</span>
+
+                            <h3>
+                                Learn a little.<br>
+                                Remember a lot.
+                            </h3>
+
+                            <p>
+                                Reviewing notes after each lesson helps
+                                new concepts stick.
+                            </p>
+
+                            <span class="tip-symbol">✳</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY COURSES -->
+            <section id="courses" class="view">
+
+                <div class="page-heading">
+
+                    <span class="section-label">YOUR LIBRARY</span>
+
+                    <h1>My Courses</h1>
+
+                    <p>
+                        Everything you're learning, all in one place.
+                    </p>
+
+                </div>
+
+
+                <div class="filter-buttons">
+
+                    <button class="filter-btn active" data-filter="all">
+                        All Courses
+                    </button>
+
+                    <button class="filter-btn" data-filter="active">
+                        In Progress
+                    </button>
+
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <div class="course-grid all-courses" id="allCourses">
+                </div>
+
+                <p id="emptyCourses" hidden>
+                    No matching courses found.
+                </p>
+
+            </section>
+
+
+            <!-- MY SCHEDULE -->
+            <section id="schedule" class="view">
+
+                <div class="page-heading">
+
+                    <span class="section-label">STAY ON TRACK</span>
+
+                    <h1>My Schedule</h1>
+
+                    <p>Suggested sessions to help you stay consistent.</p>
+
+                </div>
+
+
+                <div class="panel large-panel">
+
+                    <h3>This Week's Study Plan</h3>
+
+                    <div class="schedule-card">
+
+                        <div class="date-box">
+                            <strong>THU</strong>
+                            <span>19</span>
+                        </div>
+
+                        <div class="schedule-info">
+                            <h4>Java Programming · OOP Fundamentals</h4>
+                            <p>45 minutes · Self-paced</p>
+                        </div>
+
+                        <span class="badge">Planned</span>
+
+                    </div>
+
+
+                    <div class="schedule-card">
+
+                        <div class="date-box green">
+                            <strong>FRI</strong>
+                            <span>20</span>
+                        </div>
+
+                        <div class="schedule-info">
+                            <h4>Web Development · CSS Layouts</h4>
+                            <p>30 minutes · Self-paced</p>
+                        </div>
+
+                        <span class="badge">Planned</span>
+
+                    </div>
+
+                    <p class="note">
+                        Sample schedule. Real classes will be connected later.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ASSIGNMENTS -->
+            <section id="assignments" class="view">
+
+                <div class="page-heading">
+
+                    <span class="section-label">STAY CURIOUS</span>
+
+                    <h1>Assignments</h1>
+
+                    <p>Practice what you've learned.</p>
+
+                </div>
+
+
+                <div class="panel large-panel">
+
+                    <div class="assignment">
+
+                        <div class="assignment-icon">✎</div>
+
+                        <div>
+                            <h4>Java — Classes & Objects</h4>
+                            <p>Practice Exercise · Not Submitted</p>
+                        </div>
+
+                        <span class="badge">Practice</span>
+
+                    </div>
+
+
+                    <div class="assignment">
+
+                        <div class="assignment-icon">✎</div>
+
+                        <div>
+                            <h4>Web Development — Responsive Layout</h4>
+                            <p>Practice Exercise · Not Submitted</p>
+                        </div>
+
+                        <span class="badge">Practice</span>
+
+                    </div>
+
+                    <p class="note">
+                        Assignment submission will be implemented
+                        after backend integration.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEARNING PROGRESS -->
+            <section id="progress" class="view">
+
+                <div class="page-heading">
+
+                    <span class="section-label">
+                        LOOK HOW FAR YOU'VE COME
+                    </span>
+
+                    <h1>Learning Progress</h1>
+
+                    <p>Your journey, one milestone at a time.</p>
+
+                </div>
+
+                <div class="panel large-panel">
+
+                    <h3>Course Completion</h3>
+
+                    <div id="progressList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STUDENT PROFILE -->
+            <section id="profile" class="view">
+
+                <div class="page-heading">
+
+                    <span class="section-label">YOUR SPACE</span>
+
+                    <h1>My Profile</h1>
+
+                    <p>Make Learnova feel like yours.</p>
+
+                </div>
+
+
+                <div class="panel profile-card">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        S
+                    </div>
+
+                    <div>
+
+                        <h2 id="profileName">Student</h2>
+
+                        <p>Demo Learner</p>
+
+                        <span class="badge">Student Account</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel large-panel">
+
+                    <h3>Personal Details</h3>
+
+                    <form id="profileForm" class="profile-form">
+
+                        <label>
+                            Display Name
+
+                            <input
+                                type="text"
+                                id="displayName"
+                                maxlength="40"
+                                required
+                                placeholder="Enter your name">
+                        </label>
+
+                        <button type="submit" class="primary-btn">
+                            Save Name
+                        </button>
+
+                    </form>
+
+                    <p class="note">
+                        Your name is saved in this browser only.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- HELP -->
+            <section id="help" class="view">
+
+                <div class="page-heading">
+
+                    <span class="section-label">
+                        WE'RE HERE TO HELP
+                    </span>
+
+                    <h1>Help & Support</h1>
+
+                    <p>Find answers to common questions.</p>
+
+                </div>
+
+
+                <div class="panel large-panel">
+
+                    <details>
+                        <summary>How do I continue a course?</summary>
+
+                        <p>
+                            Open My Courses and select Continue Learning.
+                        </p>
+                    </details>
+
+
+                    <details>
+                        <summary>Is my progress saved?</summary>
+
+                        <p>
+                            Course progress currently uses sample data.
+                            Database integration will be added later.
+                        </p>
+                    </details>
+
+
+                    <details>
+                        <summary>How do I return to login?</summary>
+
+                        <p>
+                            Click Back to Login in the sidebar.
+                        </p>
+                    </details>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION MESSAGE -->
+<div id="toast" class="toast"></div>
+
+
+<script src="js/Student.js"></script>
+
+</body>
+</html>

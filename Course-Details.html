@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Details | Learnova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/Course-Details.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+
+        <a href="Student-Dashboard.html" class="brand">
+            <span class="brand-icon">L</span>
+            Learnova<span class="gold">.</span>
+        </a>
+
+        <div class="topbar-right">
+            <span class="student-badge">✦ STUDENT LEARNING SPACE</span>
+
+            <a href="Student-Dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <a href="Student-Dashboard.html">Dashboard</a>
+            <span> / </span>
+            <span>My Courses</span>
+            <span> / </span>
+            <strong id="breadcrumbCourse">Course Details</strong>
+        </div>
+
+
+        <!-- COURSE HERO -->
+        <section class="course-hero">
+
+            <div class="hero-content">
+
+                <span class="category" id="courseCategory">
+                    PROGRAMMING
+                </span>
+
+                <h1 id="courseTitle">
+                    Java Programming
+                </h1>
+
+                <p id="courseDescription">
+                    Learn programming through structured lessons,
+                    practical examples, and interactive activities.
+                </p>
+
+                <div class="course-meta">
+
+                    <span id="courseInstructor">
+                        👨‍🏫 Learnova Instructor
+                    </span>
+
+                    <span id="courseDuration">
+                        ⏱ 20 Lessons
+                    </span>
+
+                    <span id="courseLevel">
+                        📚 Beginner
+                    </span>
+
+                </div>
+
+                <div class="hero-actions">
+
+					<a href="Lesson-Player.html?course=1&lesson=0"
+					   class="primary-btn"
+					   style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
+					    ▶ Continue Learning
+					</a>
+                    <a href="#curriculumSection" class="secondary-btn">
+                        Explore Curriculum ↓
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-art">
+
+                <div class="art-circle outer-circle"></div>
+                <div class="art-circle inner-circle"></div>
+
+                <div class="floating-icon icon-one">💻</div>
+                <div class="floating-icon icon-two">📚</div>
+                <div class="floating-icon icon-three">✦</div>
+
+                <div class="hero-center">
+                    <span>LEARN</span>
+                    <strong>GROW</strong>
+                    <span>ACHIEVE</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-grid">
+
+            <div class="main-column">
+
+                <!-- ABOUT COURSE -->
+                <section class="panel about-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">COURSE OVERVIEW</span>
+                            <h2>About This Course</h2>
+                        </div>
+
+                        <span class="section-icon">✦</span>
+                    </div>
+
+                    <p id="aboutCourse">
+                        Discover essential concepts and build practical
+                        skills through guided lessons and exercises.
+                    </p>
+
+                    <div class="learning-highlights">
+
+                        <div class="highlight">
+                            <span class="highlight-icon">✓</span>
+                            <span>Structured Lessons</span>
+                        </div>
+
+                        <div class="highlight">
+                            <span class="highlight-icon">✓</span>
+                            <span>Practical Learning</span>
+                        </div>
+
+                        <div class="highlight">
+                            <span class="highlight-icon">✓</span>
+                            <span>Self-Paced Study</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CURRICULUM -->
+                <section class="panel curriculum-panel"
+                         id="curriculumSection">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">YOUR LEARNING PATH</span>
+                            <h2>Course Curriculum</h2>
+                        </div>
+
+                        <span class="lesson-count" id="lessonCount">
+                            0 Lessons
+                        </span>
+
+                    </div>
+
+                    <p class="section-description">
+                        Follow your learning journey one lesson at a time.
+                        Expand a module to explore its lessons.
+                    </p>
+
+                    <div id="curriculum"></div>
+
+                </section>
+
+
+                <!-- LEARNING RESOURCES -->
+                <section class="panel resources-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">EXTRA LEARNING</span>
+                            <h2>Learning Resources</h2>
+                        </div>
+                    </div>
+
+                    <div class="resource-grid">
+
+                        <div class="resource-card">
+                            <div class="resource-icon">📖</div>
+                            <h3>Study Notes</h3>
+                            <p>Review important concepts and explanations.</p>
+                            <button class="resource-btn"
+                                    data-resource="Study Notes">
+                                Explore →
+                            </button>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon">📝</div>
+                            <h3>Practice Exercises</h3>
+                            <p>Strengthen your knowledge with practice.</p>
+                            <button class="resource-btn"
+                                    data-resource="Practice Exercises">
+                                Explore →
+                            </button>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon">🏆</div>
+                            <h3>Course Quiz</h3>
+                            <p>Test what you have learned so far.</p>
+                            <button class="resource-btn"
+                                    data-resource="Course Quiz">
+                                Explore →
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="side-column">
+
+                <!-- PROGRESS CARD -->
+                <section class="panel progress-panel">
+
+                    <span class="eyebrow">YOUR JOURNEY</span>
+
+                    <h2>Course Progress</h2>
+
+                    <div class="progress-circle" id="progressCircle">
+
+                        <div class="circle-inner">
+
+                            <strong id="progressValue">0%</strong>
+
+                            <small>Completed</small>
+
+                        </div>
+
+                    </div>
+
+                    <p id="progressText">
+                        Keep learning and achieve your goals!
+                    </p>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             id="progressFill"></div>
+                    </div>
+
+                    <div class="progress-stats">
+
+                        <div>
+                            <strong id="completedLessons">0</strong>
+                            <span>Completed</span>
+                        </div>
+
+                        <div>
+                            <strong id="totalLessons">0</strong>
+                            <span>Total Lessons</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MOTIVATION CARD -->
+                <section class="panel motivation-panel">
+
+                    <div class="motivation-icon">✨</div>
+
+                    <span class="eyebrow">DAILY MOTIVATION</span>
+
+                    <h3>
+                        Small steps lead to big achievements.
+                    </h3>
+
+                    <p>
+                        Dedicate a little time every day to learning.
+                        Your future self will thank you!
+                    </p>
+
+                    <div class="motivation-footer">
+                        KEEP GROWING ✦
+                    </div>
+
+                </section>
+
+
+                <!-- QUICK ACTIONS -->
+                <section class="panel quick-actions">
+
+                    <span class="eyebrow">QUICK ACCESS</span>
+
+                    <h3>Learning Shortcuts</h3>
+
+                    <a href="Student-Dashboard.html">
+                        🏠 Student Dashboard <span>→</span>
+                    </a>
+
+                    <a href="#curriculumSection">
+                        📚 Course Curriculum <span>→</span>
+                    </a>
+
+                    <a href="#resourcesSection"
+                       id="resourcesShortcut">
+                        📝 Learning Resources <span>→</span>
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- NOTIFICATION -->
+    <div class="toast" id="toast" role="status"
+         aria-live="polite"></div>
+
+
+    <script src="js/Course-Details.js"></script>
+
+</body>
+</html>

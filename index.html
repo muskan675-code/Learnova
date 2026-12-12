@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learnova | Learn Today. Lead Tomorrow.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- LEFT SIDE: BRANDING -->
+        <section class="left-section">
+
+            <div class="brand-logo">
+                <div class="logo-icon">L</div>
+                <h1>Learnova<span>.</span></h1>
+            </div>
+
+            <div class="brand-content">
+
+                <div class="badge">
+                    ✦ YOUR LEARNING JOURNEY STARTS HERE
+                </div>
+
+                <h2>
+                    Learn Today.<br>
+                    <span>Lead Tomorrow.</span>
+                </h2>
+
+                <p>
+                    Unlock your potential with a world of knowledge.
+                    Learn new skills, explore exciting courses,
+                    and take the next step toward your future.
+                </p>
+
+                <!-- EDUCATION IMAGE SLIDER -->
+
+<div class="image-wrapper">
+
+    <div class="slider">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <img
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85"
+                alt="Students studying together">
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
+                alt="Online learning with laptop">
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <img
+                src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=85"
+                alt="Focused study environment">
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <img
+                src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=85"
+                alt="Students learning in a classroom">
+        </div>
+
+        <!-- NAVIGATION ARROWS -->
+
+        <button type="button" class="slider-arrow prev" id="prevSlide" aria-label="Previous photo">
+            &#10094;
+        </button>
+
+        <button type="button" class="slider-arrow next" id="nextSlide" aria-label="Next photo">
+            &#10095;
+        </button>
+
+    </div>
+
+    <!-- NAVIGATION DOTS -->
+
+    <div class="slider-dots">
+
+        <button type="button" class="dot active" data-slide="0" aria-label="Show photo 1"></button>
+        <button type="button" class="dot" data-slide="1" aria-label="Show photo 2"></button>
+        <button type="button" class="dot" data-slide="2" aria-label="Show photo 3"></button>
+        <button type="button" class="dot" data-slide="3" aria-label="Show photo 4"></button>
+
+    </div>
+
+    <!-- IMAGE BADGE -->
+
+    <div class="image-badge">
+        <span class="badge-icon">✦</span>
+
+        <div>
+            <strong>Grow at your own pace</strong>
+            <small>Knowledge without boundaries</small>
+        </div>
+    </div>
+
+</div>
+
+            </div>
+
+            <div class="brand-footer">
+                © 2026 Learnova. All rights reserved.
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE: LOGIN -->
+        <section class="right-section">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+
+                    <div class="welcome-icon">✦</div>
+
+                    <h2>Welcome Back!</h2>
+
+                    <p>
+                        Sign in to continue your learning journey.
+                    </p>
+
+                </div>
+
+                <!-- ROLE SELECTION -->
+                <div class="role-selector">
+
+                    <button
+                        type="button"
+                        class="role-btn active"
+                        id="studentBtn">
+
+                        Student Login
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="role-btn"
+                        id="adminBtn">
+
+                        Admin Login
+
+                    </button>
+
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+
+                    <div class="input-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="togglePassword">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-options">
+
+                        <label class="remember-me">
+
+                            <input type="checkbox" id="rememberMe">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="signin-btn">
+
+                        Sign In
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+                <div class="signup-section" id="signupSection">
+
+                    <p>
+                        New to Learnova?
+                        <a href="#" id="signupLink">
+                            Create an account
+                        </a>
+                    </p>
+
+                </div>
+
+                <p id="loginMessage" role="status" aria-live="polite"></p>
+
+                <div class="secure-login">
+                    <span>🔒</span>
+                    Your learning journey starts with a secure sign-in.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
