@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learnova | Settings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Reuse existing Learnova design -->
+    <link rel="stylesheet" href="css/instructors.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">L</div>
+            <h2>Learnova<span>.</span></h2>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin-dashboard.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="manage-courses.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="student-management.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="instructor-management.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Instructors</span>
+            </a>
+
+            <a href="enrollment-management.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Enrollment Management</span>
+            </a>
+
+            <div class="sidebar-label management-label">
+                MANAGEMENT
+            </div>
+
+            <a href="reports-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports & Analytics</span>
+            </a>
+
+            <a href="settings.html" class="nav-link active">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h4>Need Help?</h4>
+                <p>Manage your learning platform with ease.</p>
+                <a href="mailto:support@learnova.com">
+                    Contact Support →
+                </a>
+            </div>
+
+            <a href="index.html" class="logout-link">
+                <span class="nav-icon">⇥</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <a href="admin-dashboard.html" class="back-link">←</a>
+
+                <div>
+                    <p class="breadcrumb">Pages / Admin / Settings</p>
+                    <h3>Settings</h3>
+                </div>
+
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Admin User</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- WELCOME -->
+            <div class="welcome-section">
+
+                <div>
+                    <p class="welcome-date">LEARNOVA ADMIN PANEL</p>
+
+                    <h1>
+                        Settings
+                        <span>✦</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Manage your account and platform preferences.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SETTINGS CONTENT -->
+            <div class="settings-grid">
+
+                <!-- PROFILE SETTINGS -->
+                <div class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div class="settings-icon gold-icon">♙</div>
+
+                        <div>
+                            <h3>Admin Profile</h3>
+                            <p>Manage your personal information.</p>
+                        </div>
+                    </div>
+
+                    <form id="profileForm">
+
+                        <div class="settings-form-group">
+                            <label for="adminName">Full Name</label>
+                            <input type="text" id="adminName"
+                                   placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="adminEmail">Email Address</label>
+                            <input type="email" id="adminEmail"
+                                   placeholder="Enter your email" required>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Save Profile
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- NOTIFICATIONS -->
+                <div class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div class="settings-icon green-icon">♧</div>
+
+                        <div>
+                            <h3>Notifications</h3>
+                            <p>Control your notification preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-options">
+
+                        <label class="settings-toggle">
+                            <span>Email Notifications</span>
+                            <input type="checkbox" id="emailNotifications">
+                        </label>
+
+                        <label class="settings-toggle">
+                            <span>Enrollment Notifications</span>
+                            <input type="checkbox" id="enrollmentNotifications">
+                        </label>
+
+                        <label class="settings-toggle">
+                            <span>Student Notifications</span>
+                            <input type="checkbox" id="studentNotifications">
+                        </label>
+
+                    </div>
+
+                    <button type="button" class="primary-btn"
+                            id="saveNotifications">
+                        Save Notifications
+                    </button>
+
+                </div>
+
+
+                <!-- APPEARANCE -->
+                <div class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div class="settings-icon blue-icon">◐</div>
+
+                        <div>
+                            <h3>Appearance</h3>
+                            <p>Customize your dashboard appearance.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-group">
+                        <label for="themeSelect">Dashboard Theme</label>
+
+                        <select id="themeSelect">
+                            <option value="light">Light Theme</option>
+                            <option value="dark">Dark Theme</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="primary-btn"
+                            id="saveTheme">
+                        Save Appearance
+                    </button>
+
+                </div>
+
+
+                <!-- SECURITY -->
+                <div class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div class="settings-icon purple-icon">♢</div>
+
+                        <div>
+                            <h3>Security</h3>
+                            <p>Manage your account security.</p>
+                        </div>
+                    </div>
+
+                    <form id="passwordForm">
+
+                        <div class="settings-form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword"
+                                   placeholder="Enter new password"
+                                   minlength="6" required>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword"
+                                   placeholder="Confirm new password"
+                                   minlength="6" required>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Update Password
+                        </button>
+
+                    </form>
+
+                    <p class="security-note">
+                        Demo interface only. Secure password authentication
+                        requires a backend.
+                    </p>
+
+                </div>
+
+
+                <!-- DATA MANAGEMENT -->
+                <div class="settings-card data-settings-card">
+
+                    <div class="settings-card-heading">
+                        <div class="settings-icon gold-icon">▤</div>
+
+                        <div>
+                            <h3>Data Management</h3>
+                            <p>Manage and back up your Learnova platform data.</p>
+                        </div>
+                    </div>
+
+                    <div class="data-info">
+                        <strong>Platform Backup</strong>
+                        <p>
+                            Export your courses, students, instructors,
+                            enrollments and settings.
+                        </p>
+                    </div>
+
+                    <button type="button" class="primary-btn"
+                            id="exportData">
+                        Export Platform Data
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 Learnova. All rights reserved.</p>
+                <p>Learn Today. Lead Tomorrow.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast-message" id="toastMessage"></div>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/settings.js"></script>
+<script src="js/theme.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | Learnova</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/reports.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">L</div>
+            <h2>Learnova<span>.</span></h2>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="manage-courses.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="student-management.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="instructor-management.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Instructors</span>
+            </a>
+
+            <a href="enrollment-management.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Enrollment Management</span>
+            </a>
+
+            <div class="sidebar-label management-label">MANAGEMENT</div>
+
+            <a href="reports-analytics.html" class="nav-link active">
+                <span class="nav-icon">▥</span>
+                <span>Reports & Analytics</span>
+            </a>
+
+           
+<a href="settings.html" class="nav-link">
+    <span class="nav-icon">⚙</span>
+    <span>Settings</span>
+</a>
+           
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h4>Need Help?</h4>
+                <p>Manage your learning platform with ease.</p>
+                <a href="mailto:support@learnova.com">Contact Support →</a>
+            </div>
+
+            <a href="index.html" class="logout-link">
+                <span class="nav-icon">⇥</span>
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Reports & Analytics</h1>
+                <p>Track your platform performance and understand your growth.</p>
+            </div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="report-stats">
+
+            <div class="report-stat-card">
+                <div class="report-stat-icon revenue-icon">₹</div>
+                <div>
+                    <p>Total Revenue</p>
+                    <h2 id="totalRevenue">₹0</h2>
+                    <span>Overall platform revenue</span>
+                </div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-icon courses-icon">▤</div>
+                <div>
+                    <p>Total Courses</p>
+                    <h2 id="totalCourses">0</h2>
+                    <span>Available courses</span>
+                </div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-icon students-icon">♙</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <span>Registered students</span>
+                </div>
+            </div>
+
+            <div class="report-stat-card">
+                <div class="report-stat-icon enrollment-icon">▣</div>
+                <div>
+                    <p>Total Enrollments</p>
+                    <h2 id="totalEnrollments">0</h2>
+                    <span>Student course enrollments</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section class="reports-grid">
+
+            <div class="report-card">
+                <div class="report-card-heading">
+                    <div>
+                        <h3>Monthly Revenue</h3>
+                        <p>Revenue generated over the year</p>
+                    </div>
+                    <span class="report-tag">This Year</span>
+                </div>
+
+                <div class="chart-placeholder" id="revenueChart">
+                    <div class="chart-bars">
+                        <div class="chart-column"><div style="height:35%"></div><span>Jan</span></div>
+                        <div class="chart-column"><div style="height:48%"></div><span>Feb</span></div>
+                        <div class="chart-column"><div style="height:42%"></div><span>Mar</span></div>
+                        <div class="chart-column"><div style="height:65%"></div><span>Apr</span></div>
+                        <div class="chart-column"><div style="height:55%"></div><span>May</span></div>
+                        <div class="chart-column"><div style="height:78%"></div><span>Jun</span></div>
+                        <div class="chart-column"><div style="height:68%"></div><span>Jul</span></div>
+                        <div class="chart-column"><div style="height:90%"></div><span>Aug</span></div>
+                        <div class="chart-column"><div style="height:75%"></div><span>Sep</span></div>
+                        <div class="chart-column"><div style="height:100%"></div><span>Oct</span></div>
+                        <div class="chart-column"><div style="height:82%"></div><span>Nov</span></div>
+                        <div class="chart-column"><div style="height:95%"></div><span>Dec</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-card-heading">
+                    <div>
+                        <h3>Enrollment Overview</h3>
+                        <p>Distribution of course enrollments</p>
+                    </div>
+                </div>
+
+                <div class="enrollment-overview">
+                    <div class="donut-chart">
+                        <div class="donut-inner">
+                            <h2 id="chartEnrollmentTotal">0</h2>
+                            <span>Enrollments</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+                        <div><span class="legend-dot active-dot"></span> Active</div>
+                        <div><span class="legend-dot completed-dot"></span> Completed</div>
+                        <div><span class="legend-dot pending-dot"></span> Pending</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- POPULAR COURSES AND RECENT ACTIVITY -->
+        <section class="reports-grid lower-grid">
+
+            <div class="report-card">
+                <div class="report-card-heading">
+                    <div>
+                        <h3>Popular Courses</h3>
+                        <p>Courses with the highest enrollments</p>
+                    </div>
+                </div>
+
+                <div class="report-table-wrapper">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>COURSE NAME</th>
+                                <th>ENROLLMENTS</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="popularCoursesTable">
+                            <tr>
+                                <td colspan="3" class="empty-message">
+                                    No course data available yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-card-heading">
+                    <div>
+                        <h3>Recent Activity</h3>
+                        <p>Latest platform updates</p>
+                    </div>
+                </div>
+
+                <div class="activity-list" id="recentActivity">
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div>
+                            <h4>Welcome to Reports & Analytics</h4>
+                            <p>Your platform activity will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/reports.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>
