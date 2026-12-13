@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enrollment Management | Learnova</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/enrollments.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+     
+<!-- Sidebar -->
+<aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+        <div class="logo-icon">L</div>
+        <h2>Learnova<span>.</span></h2>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="admin-dashboard.html" class="nav-link">
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a href="manage-courses.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            Courses
+        </a>
+
+        <a href="student-management.html" class="nav-link">
+            <span class="nav-icon">♟</span>
+            Students
+        </a>
+
+        <a href="instructor-management.html" class="nav-link">
+            <span class="nav-icon">♧</span>
+            Instructors
+        </a>
+
+        <a href="enrollment-management.html" class="nav-link active">
+            <span class="nav-icon">▣</span>
+            Enrollment Management
+        </a>
+
+        <p class="sidebar-label management-label">MANAGEMENT</p>
+<a href="reports-analytics.html" class="nav-link">
+    <span class="nav-icon">▥</span>
+    <span>Reports & Analytics</span>
+</a>
+        <a href="settings.html" class="nav-link">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+    <!-- Bottom Section -->
+    <div class="sidebar-bottom">
+
+        <div class="help-card">
+
+            <div class="help-icon">✦</div>
+
+            <h4>Need Help?</h4>
+
+            <p>Manage your learning platform with ease.</p>
+
+            <a href="mailto:support@learnova.com">
+                Contact Support →
+            </a>
+
+        </div>
+
+        <a href="index.html" class="logout-link">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</aside>
+     
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="page-header">
+                <div>
+                    <h1>Enrollment Management</h1>
+                    <p>Manage student course enrollments and their status.</p>
+                </div>
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="enrollment-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div>
+                        <p>Total Enrollments</p>
+                        <h2 id="totalEnrollments">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div>
+                        <p>Active Enrollments</p>
+                        <h2 id="activeEnrollments">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💳</div>
+                    <div>
+                        <p>Pending Payments</p>
+                        <h2 id="pendingPayments">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div>
+                        <p>Completed Courses</p>
+                        <h2 id="completedEnrollments">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Enrollment Table -->
+            <section class="enrollment-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>All Enrollments</h2>
+                        <p>View and manage enrolled students.</p>
+                    </div>
+
+                    <button class="add-btn" onclick="openAddEnrollment()">
+                        + Add Enrollment
+                    </button>
+
+                </div>
+
+
+                <!-- Search and Filters -->
+                <div class="enrollment-filters">
+
+                    <input
+                        type="text"
+                        id="searchEnrollment"
+                        placeholder="Search student or course..."
+                    >
+
+                    <select id="paymentFilter">
+                        <option value="All">All Payments</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="All">All Course Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Dropped">Dropped</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Table -->
+                <div class="table-container">
+
+                    <table class="enrollment-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Course Name</th>
+                                <th>Enrollment Date</th>
+                                <th>Payment</th>
+                                <th>Course Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="enrollmentTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add / Edit Enrollment Modal -->
+    <div class="modal" id="enrollmentModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Enrollment</h2>
+
+                <button class="close-btn" onclick="closeEnrollmentModal()">
+                    ×
+                </button>
+            </div>
+
+
+            <form id="enrollmentForm">
+
+                <input type="hidden" id="enrollmentId">
+
+
+                <label for="studentName">Student Name</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter student name"
+                    required
+                >
+
+
+                <label for="courseName">Course Name</label>
+                <input
+                    type="text"
+                    id="courseName"
+                    placeholder="Enter course name"
+                    required
+                >
+
+
+                <label for="enrollmentDate">Enrollment Date</label>
+                <input
+                    type="date"
+                    id="enrollmentDate"
+                    required
+                >
+
+
+                <label for="paymentStatus">Payment Status</label>
+                <select id="paymentStatus" required>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+
+
+                <label for="courseStatus">Course Status</label>
+                <select id="courseStatus" required>
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Dropped">Dropped</option>
+                </select>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="closeEnrollmentModal()"
+                    >
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Enrollment
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="js/enrollments.js"></script>
+    <script src="js/theme.js"></script>
+
+</body>
+</html>

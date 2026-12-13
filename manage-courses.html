@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learnova | Course Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/courses.css">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <h2>Learnova<span>.</span></h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="admin-dashboard.html" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+			<a href="manage-courses.html" class="nav-link active">
+			    <span>▤</span> Courses
+			</a>
+
+			<a href="student-management.html" class="nav-link">
+			    <span>♙</span>  Students
+			</a>
+
+			<a href="instructor-management.html" class="nav-link">
+			    <span >♧</span> Instructors
+			</a>
+			<a href="enrollment-management.html" class="nav-link">
+			    Enrollment Management
+			</a>
+
+            <p class="menu-heading management-heading">MANAGEMENT</p>
+
+          <a href="reports-analytics.html" class="nav-link">
+    <span class="nav-icon">▥</span>
+    <span>Reports & Analytics</span>
+</a>
+
+            
+<a href="settings.html" class="nav-link">
+    <span class="nav-icon">⚙</span>
+    <span>Settings</span>
+</a>
+            
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-box">
+                <strong>Need Help?</strong>
+                <p>Need assistance managing your courses?</p>
+                <a href="mailto:support@learnova.com">Contact Support →</a>
+            </div>
+
+            <a href="index.html" class="logout-link" id="logoutBtn">
+                ⇥ &nbsp; Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Pages / Management / Courses</p>
+                <h3>Course Management</h3>
+            </div>
+
+            <div class="profile">
+
+                <button class="notification-btn" id="notificationBtn"
+                        aria-label="Notifications">♧</button>
+
+                <div class="avatar">A</div>
+
+                <div class="profile-details">
+                    <strong>Admin User</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">LEARNING MANAGEMENT</span>
+
+                    <h1>Manage Courses</h1>
+
+                    <p>
+                        Create, organize and manage all learning programs
+                        available on Learnova.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="openAddModal">
+                    ＋ Add New Course
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="summary-icon gold">▤</div>
+                    <p>Total Courses</p>
+                    <h2 id="totalCourses">0</h2>
+                    <small>All available courses</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon green">✓</div>
+                    <p>Active Courses</p>
+                    <h2 id="activeCourses">0</h2>
+                    <small>Published courses</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon blue">♙</div>
+                    <p>Total Enrollments</p>
+                    <h2 id="totalEnrollments">0</h2>
+                    <small>Across all courses</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon purple">◷</div>
+                    <p>Pending Courses</p>
+                    <h2 id="pendingCourses">0</h2>
+                    <small>Awaiting publication</small>
+                </div>
+
+            </div>
+
+
+            <!-- COURSE TABLE CARD -->
+            <div class="table-card">
+
+                <div class="table-header">
+
+                    <div>
+                        <h3>All Courses</h3>
+                        <p>View and manage your learning programs</p>
+                    </div>
+
+                    <span class="course-counter" id="courseCounter">
+                        0 courses
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="filter-section">
+
+                    <div class="search-field">
+                        <span>⌕</span>
+
+                        <input type="text"
+                               id="courseSearch"
+                               placeholder="Search by course name or instructor...">
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Design">Design</option>
+                        <option value="Business">Business</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+
+                    <table class="course-table">
+
+                        <thead>
+                            <tr>
+                                <th>COURSE DETAILS</th>
+                                <th>INSTRUCTOR</th>
+                                <th>CATEGORY</th>
+                                <th>PRICE</th>
+                                <th>ENROLLMENTS</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="coursesTableBody">
+                            <!-- JavaScript will insert courses here -->
+                        </tbody>
+
+                    </table>
+
+                    <div class="empty-state" id="emptyState">
+                        <div>▤</div>
+                        <h3>No courses found</h3>
+                        <p>Try another search or add a new course.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>© 2026 Learnova. All rights reserved.</p>
+                <p>Learn Today. Lead Tomorrow.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT COURSE MODAL -->
+<div class="modal-overlay" id="courseModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">COURSE INFORMATION</span>
+                <h2 id="modalTitle">Add New Course</h2>
+                <p>Enter the details of your learning program.</p>
+            </div>
+
+            <button type="button" class="close-btn"
+                    id="closeModal" aria-label="Close">×</button>
+
+        </div>
+
+
+        <form id="courseForm">
+
+            <input type="hidden" id="courseId">
+
+            <div class="form-group">
+
+                <label for="courseTitle">Course Title *</label>
+
+                <input type="text"
+                       id="courseTitle"
+                       placeholder="e.g. Full Stack Web Development"
+                       maxlength="80"
+                       required>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="courseCategory">Category *</label>
+
+                    <select id="courseCategory" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Design">Design</option>
+                        <option value="Business">Business</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="courseInstructor">Instructor *</label>
+
+                    <input type="text"
+                           id="courseInstructor"
+                           placeholder="Instructor name"
+                           maxlength="60"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="courseDuration">Duration *</label>
+
+                    <input type="text"
+                           id="courseDuration"
+                           placeholder="e.g. 8 Weeks"
+                           maxlength="30"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="coursePrice">Price (₹) *</label>
+
+                    <input type="number"
+                           id="coursePrice"
+                           placeholder="e.g. 1999"
+                           min="0"
+                           max="1000000"
+                           step="1"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="courseEnrollments">Enrollments</label>
+
+                    <input type="number"
+                           id="courseEnrollments"
+                           value="0"
+                           min="0"
+                           max="10000000"
+                           step="1"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="courseStatus">Status *</label>
+
+                    <select id="courseStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="courseDescription">Course Description *</label>
+
+                <textarea id="courseDescription"
+                          rows="4"
+                          maxlength="500"
+                          placeholder="Write a short course description..."
+                          required></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="cancel-btn"
+                        id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="primary-btn"
+                        id="saveCourseBtn">
+                    Save Course
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="deleteModal">
+
+    <div class="delete-box">
+
+        <div class="delete-icon">!</div>
+
+        <h3>Delete Course?</h3>
+
+        <p>
+            Are you sure you want to delete this course?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button class="cancel-btn" id="cancelDelete">
+                Cancel
+            </button>
+
+            <button class="delete-confirm-btn" id="confirmDelete">
+                Delete Course
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+<script src="js/courses.js"></script>
+<script src="js/theme.js"></script>
+
+</body>
+</html>

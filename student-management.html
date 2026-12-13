@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnova | Student Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/students.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">L</div>
+            <h2>Learnova<span>.</span></h2>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="manage-courses.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="student-management.html" class="nav-link active">
+                <span class="nav-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+			<a href="instructor-management.html" class="nav-link">
+			    <span class="nav-icon">♧</span>
+			    <span>Instructors</span>
+			</a>
+
+			<a href="enrollment-management.html" class="nav-link">
+			    Enrollment Management
+			</a>
+            <div class="sidebar-label management-label">MANAGEMENT</div>
+
+           <a href="reports-analytics.html" class="nav-link">
+    <span class="nav-icon">▥</span>
+    <span>Reports & Analytics</span>
+</a>
+           
+<a href="settings.html" class="nav-link">
+    <span class="nav-icon">⚙</span>
+    <span>Settings</span>
+</a>
+           
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h4>Need Help?</h4>
+                <p>Manage your learning platform with ease.</p>
+                <a href="mailto:support@learnova.com">Contact Support →</a>
+            </div>
+
+            <a href="index.html" class="logout-link">
+                <span class="nav-icon">⇥</span>
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <a href="admin-dashboard.html" class="back-link">←</a>
+                <div>
+                    <p class="breadcrumb">Pages / Admin / Students</p>
+                    <h3>Student Management</h3>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <strong>Admin User</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="welcome-section">
+                <div>
+                    <p class="welcome-date">LEARNOVA ADMIN PANEL</p>
+                    <h1>Student Management <span>✦</span></h1>
+                    <p class="welcome-description">
+                        View and manage all registered students in one place.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="addStudentBtn">
+                    ＋ Add New Student
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon gold-icon">♙</div>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Total Students</p>
+                    <small>Registered learners</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green-icon">✓</div>
+                    <h2 id="activeStudents">0</h2>
+                    <p>Active Students</p>
+                    <small>Currently active</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue-icon">▤</div>
+                    <h2 id="totalEnrollments">0</h2>
+                    <p>Total Enrollments</p>
+                    <small>Course registrations</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple-icon">◷</div>
+                    <h2 id="inactiveStudents">0</h2>
+                    <p>Inactive Students</p>
+                    <small>Inactive accounts</small>
+                </div>
+
+            </div>
+
+            <!-- STUDENT TABLE -->
+            <div class="content-card student-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>All Students</h3>
+                        <p>Manage your registered learners</p>
+                    </div>
+                    <span class="student-count" id="studentCount">0 Students</span>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="filter-bar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="studentSearch"
+                               placeholder="Search by name or email...">
+                    </div>
+
+                    <select id="courseFilter">
+                        <option value="all">All Courses</option>
+                        <option value="Full Stack Web Development">Full Stack Web Development</option>
+                        <option value="UI/UX Design Masterclass">UI/UX Design Masterclass</option>
+                        <option value="Python Programming">Python Programming</option>
+                        <option value="Data Analytics">Data Analytics</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>EMAIL</th>
+                                <th>COURSE</th>
+                                <th>JOINED DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsTableBody">
+                            <!-- Students will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <div>♙</div>
+                        <h3>No students found</h3>
+                        <p>Try changing your search or add a new student.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Learnova. All rights reserved.</p>
+                <p>Learn Today. Lead Tomorrow.</p>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div class="modal-overlay" id="studentModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Student</h2>
+                <p>Enter the student's information below.</p>
+            </div>
+            <button type="button" class="close-btn" id="closeModalBtn">×</button>
+        </div>
+
+        <form id="studentForm">
+
+            <input type="hidden" id="studentId">
+
+            <div class="form-group">
+                <label for="studentName">Full Name</label>
+                <input type="text" id="studentName"
+                       placeholder="Enter student name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentEmail">Email Address</label>
+                <input type="email" id="studentEmail"
+                       placeholder="Enter email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentPhone">Phone Number</label>
+                <input type="tel" id="studentPhone"
+                       placeholder="Enter phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentCourse">Enrolled Course</label>
+                <select id="studentCourse" required>
+                    <option value="">Select a course</option>
+                    <option value="Full Stack Web Development">Full Stack Web Development</option>
+                    <option value="UI/UX Design Masterclass">UI/UX Design Masterclass</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="Data Analytics">Data Analytics</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="studentStatus">Account Status</label>
+                <select id="studentStatus" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelModalBtn">
+                    Cancel
+                </button>
+                <button type="submit" class="primary-btn" id="saveStudentBtn">
+                    Save Student
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- VIEW STUDENT MODAL -->
+<div class="modal-overlay" id="viewModal">
+    <div class="modal view-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Student Details</h2>
+                <p>Student profile information</p>
+            </div>
+            <button type="button" class="close-btn" id="closeViewBtn">×</button>
+        </div>
+
+        <div id="studentDetails"></div>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="closeViewFooterBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-message" id="toastMessage"></div>
+
+<script src="js/students.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>
